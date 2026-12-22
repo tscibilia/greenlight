@@ -1,6 +1,6 @@
 {
   "name": "greenlight",
-  "version": "1.0.0",
+  "version": "1.3.5",
   "description": "Simple UI to greenlight websites on UniFi content filters",
   "main": "src/server.js",
   "scripts": {
