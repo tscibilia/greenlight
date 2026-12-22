@@ -25,6 +25,8 @@ function configAndManifest() {
   // release.yaml triggers on v*.*.* tags; ce-transcript uses no-v, greenlight must keep v.
   check(pkg['include-v-in-tag'] === true, 'include-v-in-tag must be true');
   check(pkg['include-v-in-release-name'] === true, 'include-v-in-release-name must be true');
+  // Existing tags are bare v1.3.5; component prefix (greenlight-v*) would miss the last release and backfill history.
+  check(pkg['include-component-in-tag'] === false, 'include-component-in-tag must be false');
   const sections = pkg['changelog-sections'] ?? [];
   for (const t of ['feat', 'fix']) check(sections.some((s) => s.type === t), `missing ${t} changelog section`);
   // Renovate commits are chore(deps); hiding chore would blank the deps release notes.
