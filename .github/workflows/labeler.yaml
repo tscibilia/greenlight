@@ -9,6 +9,7 @@ jobs:
     name: Auto-label PR
     runs-on: ubuntu-latest
     permissions:
+      issues: write
       pull-requests: write
 
     steps:

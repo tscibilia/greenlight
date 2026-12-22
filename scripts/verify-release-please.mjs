@@ -60,7 +60,7 @@ if (mode === 'config') {
   const wf = read('.github/workflows/release.yaml');
   check(/tags:\s*\n\s*-\s*["']v\*\.\\?\*\.\\?\*["']/.test(wf) || wf.includes('"v*.*.*"'), 'release.yaml must trigger on v*.*.* tags');
   check(wf.includes('docker/build-push-action@'), 'release.yaml must still build/push images');
-  check(wf.includes('ghcr.io'), 'release.yaml must still publish to ghcr.io');
+  check(/^  REGISTRY: ghcr\.io$/m.test(wf), 'release.yaml must still publish to ghcr.io');
   check(!wf.includes('softprops/action-gh-release'), 'release.yaml must not create a duplicate GitHub Release');
   check(!wf.includes('generate_release_notes'), 'release-please owns release notes now');
   pass();
